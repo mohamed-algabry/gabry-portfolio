@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090909" />
+  <meta name="description" content="GABRY — Freelance Web & Mobile Penetration Tester. Web application, API and Android security testing with source code review." />
+  <meta property="og:title" content="GABRY — Offensive Security" />
+  <meta property="og:description" content="Independent security testing for startups and companies." />
+  <meta property="og:type" content="website" />
+  <title>GABRY — Offensive Security</title>
+  <link rel="icon" type="image/webp" href="assets/dragon-shield.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --surface: #111111;
+      --surface-2: #171717;
+      --text: #f5f3f0;
+      --muted: #aaa39f;
+      --soft: #77716d;
+      --line: rgba(255,255,255,.12);
+      --red: #e1262e;
+      --red-dark: #94151b;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Manrope', sans-serif;
+      --arabic: 'Cairo', sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--bg); }
+    body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font-family: var(--sans); overflow-x: hidden; }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    img { display: block; max-width: 100%; }
+    .shell { width: min(var(--max), calc(100% - 56px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .red { color: var(--red); }
+
+    .topbar { height: 78px; position: sticky; top: 0; z-index: 20; background: rgba(9,9,9,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+    .brand-logo { width: 48px; height: 48px; object-fit: contain; }
+    .brand-name { display: block; font-size: 15px; font-weight: 800; letter-spacing: .19em; line-height: 1; }
+    .brand-sub { display: block; color: var(--soft); font: 8px var(--mono); letter-spacing: .18em; margin-top: 7px; }
+    .nav-links { display: flex; align-items: center; gap: 29px; color: #b7b1ad; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .language, .menu-toggle { border: 1px solid var(--line); background: transparent; padding: 10px 13px; color: var(--text); cursor: pointer; font: 10px var(--mono); transition: border-color .2s ease, background .2s ease; }
+    .language:hover, .menu-toggle:hover { border-color: var(--red); background: rgba(225,38,46,.08); }
+    .menu-toggle { display: none; }
+
+    .hero { position: relative; padding: 92px 0 95px; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero:before { content: ''; position: absolute; width: 530px; height: 530px; border-radius: 50%; right: -190px; top: -185px; background: radial-gradient(circle, rgba(185,18,28,.19), rgba(185,18,28,0) 68%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(48px, 7vw, 100px); position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: #c1bab5; font: 10px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow:before { content: ''; height: 1px; width: 30px; background: var(--red); }
+    .availability { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(225,38,46,.32); background: rgba(225,38,46,.08); padding: 8px 11px; margin: 24px 0 0; color: #f0c8c8; font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .availability:before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #e33d45; box-shadow: 0 0 0 4px rgba(225,38,46,.12); }
+    h1 { max-width: 720px; margin: 23px 0 0; font-size: clamp(46px, 6.5vw, 82px); line-height: .99; letter-spacing: -.075em; font-weight: 800; }
+    h1 .accent { color: var(--red); }
+    .hero-copy { max-width: 590px; margin: 23px 0 0; color: #aaa39f; font-size: 14px; line-height: 1.95; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 48px; padding: 0 18px; border: 1px solid transparent; font: 10px var(--mono); letter-spacing: .11em; text-transform: uppercase; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: #f13b43; }
+    .btn-secondary { border-color: rgba(255,255,255,.22); background: transparent; color: #f0ece9; }
+    .btn-secondary:hover { border-color: var(--red); }
+    .btn-arrow { font-size: 16px; line-height: 1; }
+    .hero-stats { display: flex; gap: 34px; flex-wrap: wrap; margin-top: 54px; }
+    .stat { padding-left: 13px; border-left: 1px solid var(--red); }
+    .stat strong { display: block; color: #f4f0ed; font: 17px var(--mono); }
+    .stat span { display: block; margin-top: 7px; color: #79726e; font: 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .hero-visual { position: relative; width: min(100%, 430px); justify-self: end; padding: 20px 18px 0 0; }
+    .portrait-card { position: relative; aspect-ratio: .84; overflow: hidden; border: 1px solid rgba(255,255,255,.16); background: #181818; }
+    .portrait-card:before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,.78)), linear-gradient(90deg, rgba(225,38,46,.12), transparent 55%); pointer-events: none; }
+    .portrait-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; filter: grayscale(1) contrast(1.07); }
+    .portrait-label { position: absolute; z-index: 2; bottom: 19px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: end; gap: 15px; }
+    .portrait-label strong { display: block; font-size: 16px; letter-spacing: .1em; }
+    .portrait-label span { display: block; color: #c6bfba; margin-top: 5px; font: 8px var(--mono); letter-spacing: .14em; }
+    .emblem { position: absolute; z-index: 3; top: 0; right: -18px; width: 132px; height: 132px; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0,0,0,.7)); }
+    .visual-note { position: absolute; left: -32px; bottom: 45px; z-index: 4; writing-mode: vertical-rl; color: #8c8580; font: 8px var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+
+    .section { padding: 105px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 42px; }
+    .section-kicker { color: var(--red); font: 9px var(--mono); letter-spacing: .19em; text-transform: uppercase; }
+    .section-title { margin: 13px 0 0; font-size: clamp(34px, 5vw, 58px); line-height: 1; letter-spacing: -.065em; font-weight: 800; }
+    .section-intro { max-width: 360px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
+    .service-card { min-height: 250px; padding: 25px 22px; position: relative; background: var(--surface); border-right: 1px solid var(--line); transition: background .2s ease, border-color .2s ease; }
+    .service-card:last-child { border-right: 0; }
+    .service-card:hover { background: #171010; }
+    .service-number { color: #6d6662; font: 9px var(--mono); letter-spacing: .15em; }
+    .service-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-top: 30px; border: 1px solid rgba(225,38,46,.38); color: var(--red); }
+    .service-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card h3 { margin: 21px 0 10px; font-size: 15px; line-height: 1.35; letter-spacing: -.025em; }
+    .service-card p { margin: 0; max-width: 250px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+    .approach-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .approach-aside { position: sticky; top: 112px; }
+    .approach-aside p { max-width: 330px; margin: 20px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .steps { border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .step-no { color: var(--red); font: 11px var(--mono); padding-top: 3px; }
+    .step h3 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    .step p { margin: 8px 0 0; max-width: 570px; color: var(--muted); font-size: 11px; line-height: 1.85; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-copy { max-width: 620px; }
+    .about-copy p { color: var(--muted); font-size: 13px; line-height: 2; margin: 19px 0 0; }
+    .about-card { border: 1px solid var(--line); background: var(--surface); padding: 27px; }
+    .about-card-top { display: flex; justify-content: space-between; gap: 15px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .about-card-top img { width: 66px; height: 66px; object-fit: contain; }
+    .about-card-top span { color: var(--red); font: 9px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    .detail-row { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 11px; }
+    .detail-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .detail-row span:first-child { color: #85807c; }
+    .detail-row span:last-child { color: #f0ece9; text-align: right; }
+
+    .contact { padding: 100px 0 110px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 65px; align-items: start; }
+    .contact-copy p { max-width: 470px; margin: 19px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .contact-actions { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 27px; }
+    .contact-panel { border: 1px solid var(--line); background: var(--surface); padding: 8px 22px; }
+    .contact-panel-title { padding: 15px 0; color: #8c8580; font: 9px var(--mono); letter-spacing: .17em; text-transform: uppercase; }
+    .contact-link { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 17px 0; border-top: 1px solid rgba(255,255,255,.09); transition: color .2s ease; }
+    .contact-link:hover { color: var(--red); }
+    .contact-link span:first-child { color: #8c8580; font: 9px var(--mono); letter-spacing: .14em; }
+    .contact-link span:last-child { font-size: 11px; text-align: right; overflow-wrap: anywhere; }
+    .footer { padding: 24px 0; color: #77716d; font: 9px var(--mono); letter-spacing: .08em; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer a { color: #b5aeaa; }
+    .footer a:hover { color: var(--red); }
+
+    [dir="rtl"] body { font-family: var(--arabic); }
+    [dir="rtl"] .brand-sub, [dir="rtl"] .mono, [dir="rtl"] .eyebrow, [dir="rtl"] .availability, [dir="rtl"] .btn, [dir="rtl"] .section-kicker, [dir="rtl"] .service-number, [dir="rtl"] .step-no, [dir="rtl"] .footer { font-family: var(--mono); }
+    [dir="rtl"] .eyebrow:before { order: 1; }
+    [dir="rtl"] .stat { border-left: 0; border-right: 1px solid var(--red); padding-left: 0; padding-right: 13px; }
+    [dir="rtl"] .visual-note { left: auto; right: -32px; }
+    [dir="rtl"] .portrait-label { left: 20px; right: 20px; }
+    [dir="rtl"] .detail-row span:last-child { text-align: left; }
+    [dir="rtl"] .contact-link span:last-child { text-align: left; }
+    [dir="rtl"] .nav-links { letter-spacing: 0; }
+
+    @media (max-width: 950px) {
+      .nav-links { gap: 17px; }
+      .hero-grid { gap: 42px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card:nth-child(2) { border-right: 0; }
+      .service-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .approach-grid, .about-grid, .contact-grid { gap: 42px; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(var(--max), calc(100% - 36px)); }
+      .topbar, .nav { height: 70px; min-height: 70px; }
+      .brand-logo { width: 42px; height: 42px; }
+      .menu-toggle { display: inline-block; }
+      .nav-links { display: none; position: absolute; left: 18px; right: 18px; top: 69px; flex-direction: column; align-items: stretch; gap: 0; padding: 9px 16px; border: 1px solid var(--line); background: #101010; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { padding: 68px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 52px; }
+      h1 { font-size: clamp(44px, 13vw, 66px); }
+      .hero-copy { font-size: 13px; }
+      .hero-stats { gap: 23px; margin-top: 39px; }
+      .hero-visual { width: min(82%, 390px); justify-self: center; margin-inline: 12px; }
+      .emblem { width: 105px; height: 105px; right: -17px; }
+      .visual-note { left: -24px; }
+      [dir="rtl"] .visual-note { right: -24px; }
+      .section { padding: 76px 0; }
+      .section-head { display: block; margin-bottom: 30px; }
+      .section-intro { margin-top: 17px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; padding: 22px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .service-card:last-child { border-bottom: 0; }
+      .service-card:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .service-icon { margin-top: 20px; }
+      .approach-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 34px; }
+      .approach-aside { position: static; }
+      .about-card { padding: 21px; }
+      .contact { padding: 76px 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#home" aria-label="GABRY home">
+        <img class="brand-logo" src="assets/dragon-shield.webp" alt="GABRY dragon shield logo" />
+        <span><span class="brand-name">GABRY</span><span class="brand-sub">OFFENSIVE SECURITY</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+        <a href="#approach" data-en="Approach" data-ar="منهجية العمل">Approach</a>
+        <a href="#about" data-en="About" data-ar="نبذة عني">About</a>
+        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="language" id="languageToggle" type="button" aria-label="Switch to Arabic">عربي</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow" data-en="Independent Security Testing" data-ar="اختبارات أمنية بشكل مستقل">Independent Security Testing</div>
+          <div class="availability" data-en="Available for freelance projects" data-ar="متاح لمشاريع العمل الحر">Available for freelance projects</div>
+          <h1 data-en-html="Web &amp; Mobile<br><span class='accent'>Security</span><br>Testing." data-ar-html="اختبار أمان<br><span class='accent'>الويب والموبايل</span><br>باحترافية.">Web &amp; Mobile<br><span class="accent">Security</span><br>Testing.</h1>
+          <p class="hero-copy" data-en="I’m GABRY, a freelance Web &amp; Mobile Penetration Tester with 3 years of experience. I help startups and companies identify security weaknesses through focused, practical testing and clear reporting." data-ar="أنا GABRY، مختبر اختراق تطبيقات ويب وموبايل بشكل مستقل، بخبرة 3 سنوات. بساعد الشركات والـStartups على اكتشاف نقاط الضعف الأمنية من خلال اختبارات عملية وتقارير واضحة.">I’m GABRY, a freelance Web &amp; Mobile Penetration Tester with 3 years of experience. I help startups and companies identify security weaknesses through focused, practical testing and clear reporting.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/201066993565" target="_blank" rel="noopener noreferrer"><span data-en="Discuss a project" data-ar="ناقش مشروعك">Discuss a project</span><span class="btn-arrow">↗</span></a>
+            <a class="btn btn-secondary" href="#services"><span data-en="Explore services" data-ar="استكشف الخدمات">Explore services</span><span class="btn-arrow">↓</span></a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>03+</strong><span data-en="Years experience" data-ar="سنوات خبرة">Years experience</span></div>
+            <div class="stat"><strong>04</strong><span data-en="Core services" data-ar="خدمات أساسية">Core services</span></div>
+            <div class="stat"><strong>01:01</strong><span data-en="Direct communication" data-ar="تواصل مباشر">Direct communication</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="portrait-card">
+            <img src="assets/gabry-portrait.webp" alt="Portrait of GABRY wearing sunglasses and a black suit" />
+            <div class="portrait-label"><div><strong>GABRY</strong><span>WEB &amp; MOBILE PENTESTER</span></div><span>EGY / 2026</span></div>
+          </div>
+          <img class="emblem" src="assets/dragon-shield.webp" alt="Red dragon shield emblem" />
+          <div class="visual-note">Independent / Offensive Security</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="section-kicker" data-en="01 / What I do" data-ar="01 / الخدمات">01 / What I do</div><h2 class="section-title" data-en="Security services." data-ar="خدمات الاختبار الأمني.">Security services.</h2></div>
+          <p class="section-intro" data-en="Practical security assessments focused on finding vulnerabilities that matter to your product and your users." data-ar="تقييمات أمنية عملية تركز على اكتشاف الثغرات المؤثرة على منتجك ومستخدميك.">Practical security assessments focused on finding vulnerabilities that matter to your product and your users.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-number">SERVICE / 01</div>
+            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="1"/><path d="M3 8h18M7 6h.01M10 6h.01M8 13l2 2 5-5"/></svg></div>
+            <h3 data-en="Web Application Penetration Testing" data-ar="اختبار اختراق تطبيقات الويب">Web Application Penetration Testing</h3>
+            <p data-en="Assess web applications for security weaknesses, access control issues and exploitable logic flaws." data-ar="فحص تطبيقات الويب لاكتشاف نقاط الضعف ومشاكل التحكم في الوصول وثغرات منطق التطبيق.">Assess web applications for security weaknesses, access control issues and exploitable logic flaws.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">SERVICE / 02</div>
+            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M14 3l-4 18"/></svg></div>
+            <h3 data-en="API Security Testing" data-ar="اختبار أمان واجهات API">API Security Testing</h3>
+            <p data-en="Review API endpoints, authentication, authorization and data exposure risks." data-ar="مراجعة نقاط API وآليات المصادقة والصلاحيات ومخاطر كشف البيانات.">Review API endpoints, authentication, authorization and data exposure risks.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">SERVICE / 03</div>
+            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg></div>
+            <h3 data-en="Android Application Penetration Testing" data-ar="اختبار اختراق تطبيقات أندرويد">Android Application Penetration Testing</h3>
+            <p data-en="Test Android application behavior, local data storage, communication and platform interactions." data-ar="اختبار سلوك تطبيقات أندرويد وتخزين البيانات محليًا والاتصالات والتفاعل مع النظام.">Test Android application behavior, local data storage, communication and platform interactions.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">SERVICE / 04</div>
+            <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+            <h3 data-en="Source Code Review" data-ar="مراجعة الكود المصدري">Source Code Review</h3>
+            <p data-en="Review application code to identify insecure patterns, risky implementation choices and potential vulnerabilities." data-ar="مراجعة كود التطبيق لاكتشاف الأنماط غير الآمنة وقرارات التنفيذ الخطرة والثغرات المحتملة.">Review application code to identify insecure patterns, risky implementation choices and potential vulnerabilities.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="shell approach-grid">
+        <div class="approach-aside">
+          <div class="section-kicker" data-en="02 / How I work" data-ar="02 / طريقة العمل">02 / How I work</div>
+          <h2 class="section-title" data-en="A clear process. Useful results." data-ar="خطوات واضحة. ونتائج مفيدة.">A clear process. Useful results.</h2>
+          <p data-en="A structured engagement keeps testing focused, communication clear and findings actionable." data-ar="طريقة عمل منظمة بتخلي الاختبار محدد، والتواصل واضح، والنتائج قابلة للتنفيذ.">A structured engagement keeps testing focused, communication clear and findings actionable.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-no">01</div><div><h3 data-en="Scope &amp; Objectives" data-ar="تحديد النطاق والأهداف">Scope &amp; Objectives</h3><p data-en="Understand the application, testing boundaries, goals and agreed rules before any assessment begins." data-ar="فهم التطبيق وحدود الاختبار والأهداف والقواعد المتفق عليها قبل بدء أي تقييم.">Understand the application, testing boundaries, goals and agreed rules before any assessment begins.</p></div></article>
+          <article class="step"><div class="step-no">02</div><div><h3 data-en="Reconnaissance &amp; Testing" data-ar="جمع المعلومات والاختبار">Reconnaissance &amp; Testing</h3><p data-en="Map the attack surface and run focused tests against the agreed scope." data-ar="تحديد مساحة الهجوم وتنفيذ اختبارات مركزة داخل النطاق المتفق عليه.">Map the attack surface and run focused tests against the agreed scope.</p></div></article>
+          <article class="step"><div class="step-no">03</div><div><h3 data-en="Validation &amp; Analysis" data-ar="التحقق والتحليل">Validation &amp; Analysis</h3><p data-en="Verify potential findings, assess their impact and remove false positives." data-ar="التحقق من النتائج المحتملة وتقييم تأثيرها واستبعاد النتائج غير الصحيحة.">Verify potential findings, assess their impact and remove false positives.</p></div></article>
+          <article class="step"><div class="step-no">04</div><div><h3 data-en="Reporting &amp; Retesting" data-ar="التقرير وإعادة الاختبار">Reporting &amp; Retesting</h3><p data-en="Deliver clear technical findings and retest agreed fixes when requested." data-ar="تقديم نتائج تقنية واضحة وإعادة اختبار الإصلاحات المتفق عليها عند الطلب.">Deliver clear technical findings and retest agreed fixes when requested.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="shell about-grid">
+        <div class="about-copy">
+          <div class="section-kicker" data-en="03 / About me" data-ar="03 / نبذة عني">03 / About me</div>
+          <h2 class="section-title" data-en="Curious by nature. Focused on security." data-ar="فضول في البحث. وتركيز على الأمان.">Curious by nature. Focused on security.</h2>
+          <p data-en="I’m an independent Web &amp; Mobile Penetration Tester with 3 years of experience. My work focuses on web applications, APIs, Android applications and source code review. I aim to give teams clear technical insight into security issues so they can make informed decisions and improve their products." data-ar="أنا مختبر اختراق Web وMobile بشكل مستقل، بخبرة 3 سنوات. شغلي بيركز على تطبيقات الويب وواجهات API وتطبيقات Android ومراجعة الكود المصدري. هدفي إني أوصل للفِرق صورة تقنية واضحة عن المشاكل الأمنية، تساعدهم ياخدوا قرارات صحيحة ويحسنوا منتجاتهم.">I’m an independent Web &amp; Mobile Penetration Tester with 3 years of experience. My work focuses on web applications, APIs, Android applications and source code review. I aim to give teams clear technical insight into security issues so they can make informed decisions and improve their products.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-top"><img src="assets/dragon-shield.webp" alt="GABRY dragon shield logo" /><span data-en="Professional profile" data-ar="الملف المهني">Professional profile</span></div>
+          <div class="detail-row"><span data-en="Name" data-ar="الاسم">Name</span><span>GABRY</span></div>
+          <div class="detail-row"><span data-en="Role" data-ar="التخصص">Role</span><span>Web &amp; Mobile Pentester</span></div>
+          <div class="detail-row"><span data-en="Experience" data-ar="الخبرة">Experience</span><span data-en="3 years" data-ar="3 سنوات">3 years</span></div>
+          <div class="detail-row"><span data-en="Client focus" data-ar="العملاء المستهدفون">Client focus</span><span>Startups &amp; Companies</span></div>
+          <div class="detail-row"><span data-en="Availability" data-ar="التوفر">Availability</span><span class="red" data-en="Open to projects" data-ar="متاح للمشاريع">Open to projects</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell contact-grid">
+        <div class="contact-copy">
+          <div class="section-kicker" data-en="04 / Get in touch" data-ar="04 / تواصل معي">04 / Get in touch</div>
+          <h2 class="section-title" data-en="Let’s make your product more secure." data-ar="خلّي منتجك أكثر أمانًا.">Let’s make your product more secure.</h2>
+          <p data-en="Have a project in mind or need a security assessment? Send me a message and tell me what you’re building." data-ar="عندك مشروع أو محتاج تقييم أمني؟ ابعتلي رسالة واحكيلي عن المنتج اللي بتشتغل عليه.">Have a project in mind or need a security assessment? Send me a message and tell me what you’re building.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/201066993565" target="_blank" rel="noopener noreferrer"><span data-en="Message on WhatsApp" data-ar="تواصل على واتساب">Message on WhatsApp</span><span class="btn-arrow">↗</span></a>
+            <a class="btn btn-secondary" href="mailto:mahomedalgabry@gmail.com"><span data-en="Send an email" data-ar="إرسال بريد إلكتروني">Send an email</span><span class="btn-arrow">↗</span></a>
+          </div>
+        </div>
+        <div class="contact-panel">
+          <div class="contact-panel-title" data-en="Direct contact / GABRY" data-ar="بيانات التواصل / GABRY">Direct contact / GABRY</div>
+          <a class="contact-link" href="https://wa.me/201066993565" target="_blank" rel="noopener noreferrer"><span>WHATSAPP</span><span>+20 106 699 3565 ↗</span></a>
+          <a class="contact-link" href="mailto:mahomedalgabry@gmail.com"><span>EMAIL</span><span>mahomedalgabry@gmail.com ↗</span></a>
+          <a class="contact-link" href="https://www.linkedin.com/in/mohamed-algabry/?locale=en" target="_blank" rel="noopener noreferrer"><span>LINKEDIN</span><span>mohamed-algabry ↗</span></a>
+          <a class="contact-link" href="https://github.com/mohamed-algabry" target="_blank" rel="noopener noreferrer"><span>GITHUB</span><span>mohamed-algabry ↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><span>© <span id="year">2026</span> GABRY / OFFENSIVE SECURITY</span><span data-en="Independent security testing." data-ar="اختبارات أمنية بشكل مستقل.">Independent security testing.</span><a href="#home" data-en="Back to top ↑" data-ar="للأعلى ↑">Back to top ↑</a></div></footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const root = document.documentElement;
+      const languageToggle = document.getElementById('languageToggle');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      let currentLanguage = 'en';
+
+      function setLanguage(language) {
+        currentLanguage = language;
+        root.lang = language;
+        root.dir = language === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-en][data-ar]').forEach((element) => {
+          element.textContent = element.dataset[language];
+        });
+        document.querySelectorAll('[data-en-html][data-ar-html]').forEach((element) => {
+          element.innerHTML = element.dataset[language + 'Html'];
+        });
+        languageToggle.textContent = language === 'en' ? 'عربي' : 'EN';
+        languageToggle.setAttribute('aria-label', language === 'en' ? 'Switch to Arabic' : 'Switch to English');
+        document.title = language === 'en' ? 'GABRY — Offensive Security' : 'GABRY — الأمن الهجومي';
+      }
+
+      languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'en' ? 'ar' : 'en'));
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.textContent = isOpen ? 'CLOSE' : 'MENU';
+      });
+      navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = 'MENU';
+      }));
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
